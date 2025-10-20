@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+           *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background-color: aqua;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 0;
+        }
+        button{
+            width: 100px;
+            height: 70px;
+            background: transparent ;
+        }
+    </style>
+</head>
+<body>
+      <div style="display: flex; align-items: center; gap: 10px;">
+    <button onclick="login()">Login</button>
+    <button onclick="deleteAccount()">Delete Account</button>
+    <button onclick="changeUsername()">Change Your Name</button>
+    </div>
+    <h1 id="username"></h1>
+</body>
+</html>
+<script>
+    function login() {
+        alert ('login successful')
+    }
+    function deleteAccount() {
+       let confirmPrompt = confirm ('are you sure you want to delete')
+            if (confirmPrompt) {
+            alert('Your account has been deleted succesfully')
+        }
+    }
+    let currentUserName = 'emmanuel'
+    let username = document.getElementById ('username')
+    username.innerHTML = `welcome ${currentUserName}`
+
+    function changeUsername() {
+     let namePrompt = prompt('what would you change your username to', currentUserName).trim()
+        if (namePrompt.toLowerCase().trim() === currentUserName.trim() || namePrompt === ''){
+            alert ('valid change please')
+        }
+        else{
+            alert ('username changed')
+             currentUserName = namePrompt.trim()[0].toUpperCase() + namePrompt.trim().slice(1).toLowerCase()
+             username.innerHTML = `welcome ${currentUserName}`
+         }
+
+    }
+</script>
